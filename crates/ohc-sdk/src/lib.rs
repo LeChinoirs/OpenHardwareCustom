@@ -12,7 +12,9 @@ pub use error::{SdkError, SdkResult};
 pub use manifest::{DeviceLayout, DeviceManifest, KeyLayoutItem, MouseButtonItem, UsbMatch};
 pub use traits::ProtocolDriver;
 pub use types::{
-    AudioInputState, BatteryState, ChargingStatus, DeviceCapabilities, DeviceCategory,
-    DeviceCommand, DeviceDescriptor, DeviceState, DpiStage, KeyBinding, LightingState, MacroSlot,
-    MouseButtonBinding, PacketDirection, PacketLogEntry, Profile, ProtocolId,
+    AudioInputCapability, AudioInputState, BatteryCapability, BatteryState, ChargingStatus,
+    DeviceCapabilities, DeviceCategory, DeviceCommand, DeviceDescriptor, DeviceState,
+    DpiCapability, DpiStage, KeyBinding, KeymapCapability, LightingCapability, LightingState,
+    MacroSlot, MouseButtonBinding, OnboardMemoryCapability, PacketDirection, PacketLogEntry,
+    PollingRateCapability, Profile, ProtocolId,
 };
