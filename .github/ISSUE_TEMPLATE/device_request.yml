@@ -1,0 +1,40 @@
+name: Device Support Request
+description: Request support for a keyboard, mouse, or microphone
+title: "[Device]: <Brand> <Model>"
+labels: ["device-request"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Peripheral Category
+      options:
+        - Keyboard
+        - Mouse
+        - Microphone
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Brand & Model Name
+      placeholder: "e.g., Logitech G Pro X Superlight 2 / Keychron Q1 Pro / Shure MV7+"
+    validations:
+      required: true
+  - type: input
+    id: vid_pid
+    attributes:
+      label: USB VID:PID (from Protocol Inspector or Device Manager)
+      placeholder: "e.g., 046D:C547"
+    validations:
+      required: true
+  - type: input
+    id: protocol
+    attributes:
+      label: Known Protocol (if known)
+      placeholder: "e.g., QMK/VIA, HID++ 2.0, USB Audio Class, proprietary"
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Desired Controls & Starter Manifest JSON
+      description: Paste the output from "Generate Starter Manifest" in OpenHardwareCustom if available.
+      render: json

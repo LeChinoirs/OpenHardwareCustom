@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": "1.0",
+  "id": "virtual-ohc-mic-studio",
+  "brand": "OpenHardwareCustom",
+  "model": "Bench-Cast USB Mic (Demo)",
+  "category": "microphone",
+  "protocol": "virtual",
+  "usb": {
+    "vendorId": "0x1209",
+    "productIds": ["0x0003"]
+  },
+  "audioMatch": {
+    "nameContains": ["Bench-Cast"]
+  },
+  "capabilities": {
+    "onboardMemory": { "supported": true, "profileSlots": 3 },
+    "audioInput": {
+      "gainRangeDb": [-36, 36],
+      "hasMute": true,
+      "hasMonitoring": true,
+      "hasVuMeter": true,
+      "hardwareControls": ["high_pass_filter", "polar_pattern", "led_ring", "clipguard"],
+      "polarPatterns": ["Cardioid", "Omnidirectional", "Bidirectional"]
+    }
+  },
+  "notes": "Simulated studio USB broadcast microphone with live peak VU simulation, monitoring, and hardware control flags."
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": "1.0",
+  "id": "virtual-ohc-mouse-pro",
+  "brand": "OpenHardwareCustom",
+  "model": "Bench-M1 Wireless (Demo)",
+  "category": "mouse",
+  "protocol": "virtual",
+  "usb": {
+    "vendorId": "0x1209",
+    "productIds": ["0x0002"],
+    "usagePage": "0xFF00",
+    "usage": "0x01"
+  },
+  "capabilities": {
+    "onboardMemory": { "supported": true, "profileSlots": 5 },
+    "battery": { "supported": true, "rechargeable": true },
+    "dpi": {
+      "min": 100,
+      "max": 32000,
+      "step": 50,
+      "maxStages": 5,
+      "defaultStages": [400, 800, 1600, 3200]
+    },
+    "pollingRate": {
+      "supportedHz": [125, 250, 500, 1000, 2000, 4000, 8000],
+      "defaultHz": 1000
+    },
+    "lighting": {
+      "supported": true,
+      "perKey": false,
+      "zones": ["Scroll Wheel", "Rear Emblem"],
+      "effects": ["Static", "Breathing", "Off"]
+    }
+  },
+  "layout": {
+    "type": "mouse",
+    "silhouette": "symmetrical",
+    "buttons": [
+      { "id": 1, "label": "LMB", "defaultAction": "Left Click", "x": 36, "y": 24 },
+      { "id": 2, "label": "RMB", "defaultAction": "Right Click", "x": 64, "y": 24 },
+      { "id": 3, "label": "MMB", "defaultAction": "Middle Click", "x": 50, "y": 25 },
+      { "id": 4, "label": "Side Front", "defaultAction": "Forward", "x": 24, "y": 45 },
+      { "id": 5, "label": "Side Back", "defaultAction": "Back", "x": 24, "y": 57 },
+      { "id": 6, "label": "DPI Cycle", "defaultAction": "Next DPI Stage", "x": 50, "y": 38 }
+    ]
+  },
+  "notes": "Simulated HID++ 2.0 wireless gaming mouse for Demo Mode and automated testing."
+}

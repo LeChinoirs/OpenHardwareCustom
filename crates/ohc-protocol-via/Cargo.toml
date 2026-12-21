@@ -1,0 +1,15 @@
+[package]
+name = "ohc-protocol-via"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+description = "QMK / VIA Raw HID (0xFF60) keyboard protocol driver for OpenHardwareCustom"
+
+[dependencies]
+ohc-sdk = { workspace = true }
+hidapi = { workspace = true }
+parking_lot = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": "1.0",
+  "id": "logitech-g502-x-plus",
+  "brand": "Logitech",
+  "model": "G502 X Plus",
+  "category": "mouse",
+  "protocol": "hidpp20",
+  "usb": {
+    "vendorId": "0x046D",
+    "productIds": ["0xC547", "0xC095"],
+    "usagePage": "0xFF00",
+    "usage": "0x01"
+  },
+  "capabilities": {
+    "onboardMemory": { "supported": true, "profileSlots": 5 },
+    "battery": { "supported": true, "rechargeable": true },
+    "dpi": {
+      "min": 100,
+      "max": 25600,
+      "step": 50,
+      "maxStages": 5,
+      "defaultStages": [400, 800, 1600, 2400, 3200]
+    },
+    "pollingRate": {
+      "supportedHz": [125, 250, 500, 1000],
+      "defaultHz": 1000
+    },
+    "lighting": {
+      "supported": true,
+      "perKey": false,
+      "zones": ["Lightforce Strip"],
+      "effects": ["Static", "Breathing", "Cycle", "Off"]
+    }
+  },
+  "layout": {
+    "type": "mouse",
+    "silhouette": "ergonomic",
+    "buttons": [
+      { "id": 1, "label": "LMB", "defaultAction": "Left Click", "x": 36, "y": 22 },
+      { "id": 2, "label": "RMB", "defaultAction": "Right Click", "x": 64, "y": 22 },
+      { "id": 3, "label": "MMB", "defaultAction": "Middle Click", "x": 50, "y": 25 },
+      { "id": 4, "label": "G5 Front", "defaultAction": "Forward", "x": 23, "y": 42 },
+      { "id": 5, "label": "G4 Back", "defaultAction": "Back", "x": 23, "y": 54 },
+      { "id": 6, "label": "DPI Shift", "defaultAction": "DPI Shift", "x": 21, "y": 33 },
+      { "id": 7, "label": "G8 Up", "defaultAction": "DPI Up", "x": 30, "y": 15 },
+      { "id": 8, "label": "G7 Down", "defaultAction": "DPI Down", "x": 30, "y": 29 }
+    ]
+  },
+  "notes": "Logitech HID++ 2.0 wireless/wired gaming mouse with 8 primary programmable inputs and Lightforce RGB zone."
+}

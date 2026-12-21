@@ -1,0 +1,15 @@
+[package]
+name = "ohc-protocol-hidpp"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+description = "Logitech HID++ 2.0 protocol driver (DPI, Report Rate, Unified Battery) for OpenHardwareCustom"
+
+[dependencies]
+ohc-sdk = { workspace = true }
+hidapi = { workspace = true }
+parking_lot = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }

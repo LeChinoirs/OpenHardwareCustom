@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": "1.0",
+  "id": "shure-mv7-plus",
+  "brand": "Shure",
+  "model": "MV7+ Broadcast USB",
+  "category": "microphone",
+  "protocol": "wasapi",
+  "usb": {
+    "vendorId": "0x14ED",
+    "productIds": ["0x1012", "0x1015"]
+  },
+  "audioMatch": {
+    "nameContains": ["MV7", "Shure"]
+  },
+  "capabilities": {
+    "onboardMemory": { "supported": true, "profileSlots": 3 },
+    "audioInput": {
+      "gainRangeDb": [-36, 36],
+      "hasMute": true,
+      "hasMonitoring": true,
+      "hasVuMeter": true,
+      "hardwareControls": ["high_pass_filter", "led_ring"]
+    }
+  },
+  "notes": "V1 controls OS capture gain, mute, monitoring balance, and real-time peak VU metering via WASAPI. Hardware HID LED/HPF registers planned for extended Shure protocol crate."
+}

@@ -1,0 +1,14 @@
+[package]
+name = "ohc-sdk"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+license = "MIT OR Apache-2.0"
+description = "Public hardware capability schemas, manifest types, and protocol driver traits for OpenHardwareCustom"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }

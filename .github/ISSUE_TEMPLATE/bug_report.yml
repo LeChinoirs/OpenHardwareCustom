@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug in OpenHardwareCustom
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly, including expected vs actual behavior.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS & App Version
+      placeholder: "e.g., Windows 11 24H2 — OpenHardwareCustom v0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Affected Hardware (if applicable)
+      placeholder: "Brand, Model, VID:PID"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Protocol Inspector / Console Logs
+      description: Paste relevant packet traces or error messages (remove any personal info).
+      render: text

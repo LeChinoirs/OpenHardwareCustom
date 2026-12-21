@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0C0D0F;
+  --bg-panel: #131518;
+  --bg-elevated: #1B1E23;
+  --bg-inset: #090A0C;
+  --border-hairline: #252932;
+  --border-strong: #363C49;
+  --text-primary: #E6E8EC;
+  --text-secondary: #A1A8B5;
+  --text-muted: #6E7685;
+  --accent-amber: #F59E0B;
+  --signal-green: #22C55E;
+  --signal-clip: #EF4444;
+  --font-sans: "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.font-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision anodized hardware range sliders */
+input[type="range"].ohc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #232730;
+  outline: none;
+}
+
+input[type="range"].ohc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  background: #E6E8EC;
+  border: 1px solid #0C0D0F;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+input[type="range"].ohc-slider::-webkit-slider-thumb:hover {
+  background: #F59E0B;
+}
+
+/* Subtle precision scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0C0D0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #262A33;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4252;
+}

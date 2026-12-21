@@ -1,0 +1,29 @@
+[package]
+name = "ohc-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+description = "Core device manager, manifest registry, profile store, and OS window watcher for OpenHardwareCustom"
+
+[dependencies]
+ohc-sdk = { workspace = true }
+ohc-protocol-via = { workspace = true }
+ohc-protocol-hidpp = { workspace = true }
+ohc-audio-wasapi = { workspace = true }
+ohc-driver-virtual = { workspace = true }
+hidapi = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+parking_lot = { workspace = true }
+chrono = { workspace = true }
+dirs = { workspace = true }
+tracing = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Threading",
+] }

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": "1.0",
+  "id": "elgato-wave-3",
+  "brand": "Elgato",
+  "model": "Wave:3",
+  "category": "microphone",
+  "protocol": "wasapi",
+  "usb": {
+    "vendorId": "0x0FD9",
+    "productIds": ["0x0070"]
+  },
+  "audioMatch": {
+    "nameContains": ["Wave:3", "Elgato Wave"]
+  },
+  "capabilities": {
+    "onboardMemory": { "supported": false, "profileSlots": 0 },
+    "audioInput": {
+      "gainRangeDb": [-40, 24],
+      "hasMute": true,
+      "hasMonitoring": true,
+      "hasVuMeter": true,
+      "hardwareControls": ["high_pass_filter", "clipguard", "led_ring"]
+    }
+  },
+  "notes": "Universal V1 WASAPI gain, mute, and live dBFS peak metering. Dedicated Elgato HID hardware controls (Clipguard / Lowcut) slated for V2."
+}

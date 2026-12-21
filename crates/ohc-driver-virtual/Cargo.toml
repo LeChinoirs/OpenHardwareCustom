@@ -1,0 +1,13 @@
+[package]
+name = "ohc-driver-virtual"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+description = "Simulated keyboard, mouse, and microphone devices for OpenHardwareCustom Demo Mode and CI"
+
+[dependencies]
+ohc-sdk = { workspace = true }
+parking_lot = { workspace = true }
+chrono = { workspace = true }

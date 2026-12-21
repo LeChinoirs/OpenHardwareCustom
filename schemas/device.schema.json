@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openhardwarecustom.org/schemas/device.schema.json",
+  "title": "OpenHardwareCustom Device Manifest",
+  "description": "Declarative hardware descriptor enabling community device support without modifying core Rust drivers.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "brand", "model", "category", "protocol", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Unique lowercase kebab-case slug for this hardware model."
+    },
+    "brand": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": ["keyboard", "mouse", "microphone"]
+    },
+    "protocol": {
+      "type": "string",
+      "enum": ["via", "hidpp20", "wasapi", "generic-hid", "virtual"]
+    },
+    "usb": {
+      "type": "object",
+      "required": ["vendorId", "productIds"],
+      "additionalProperties": false,
+      "properties": {
+        "vendorId": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{4}$" },
+        "productIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{4}$" }
+        },
+        "usagePage": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{4}$" },
+        "usage": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{2,4}$" }
+      }
+    },
+    "audioMatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nameContains": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "onboardMemory": {
+          "type": "object",
+          "required": ["supported", "profileSlots"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "profileSlots": { "type": "integer", "minimum": 0, "maximum": 16 }
+          }
+        },
+        "battery": {
+          "type": "object",
+          "required": ["supported", "rechargeable"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "rechargeable": { "type": "boolean" }
+          }
+        },
+        "dpi": {
+          "type": "object",
+          "required": ["min", "max", "step", "maxStages", "defaultStages"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": "integer", "minimum": 50 },
+            "max": { "type": "integer", "maximum": 64000 },
+            "step": { "type": "integer", "minimum": 1 },
+            "maxStages": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "defaultStages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": { "type": "integer", "minimum": 50, "maximum": 64000 }
+            }
+          }
+        },
+        "pollingRate": {
+          "type": "object",
+          "required": ["supportedHz", "defaultHz"],
+          "additionalProperties": false,
+          "properties": {
+            "supportedHz": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "integer", "enum": [125, 250, 500, 1000, 2000, 4000, 8000] }
+            },
+            "defaultHz": { "type": "integer", "enum": [125, 250, 500, 1000, 2000, 4000, 8000] }
+          }
+        },
+        "keymap": {
+          "type": "object",
+          "required": ["layers", "rows", "cols", "supportsMacros", "maxMacroSlots"],
+          "additionalProperties": false,
+          "properties": {
+            "layers": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "rows": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "cols": { "type": "integer", "minimum": 1, "maximum": 24 },
+            "supportsMacros": { "type": "boolean" },
+            "maxMacroSlots": { "type": "integer", "minimum": 0, "maximum": 64 }
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "required": ["supported", "perKey", "zones", "effects"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "perKey": { "type": "boolean" },
+            "zones": { "type": "array", "items": { "type": "string" } },
+            "effects": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "audioInput": {
+          "type": "object",
+          "required": ["gainRangeDb", "hasMute", "hasMonitoring", "hasVuMeter"],
+          "additionalProperties": false,
+          "properties": {
+            "gainRangeDb": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            },
+            "hasMute": { "type": "boolean" },
+            "hasMonitoring": { "type": "boolean" },
+            "hasVuMeter": { "type": "boolean" },
+            "hardwareControls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["high_pass_filter", "polar_pattern", "led_ring", "clipguard"]
+              }
+            },
+            "polarPatterns": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "keys"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "keyboard" },
+            "keys": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["row", "col", "x", "y", "w", "label", "defaultKeycode"],
+                "additionalProperties": false,
+                "properties": {
+                  "row": { "type": "integer", "minimum": 0 },
+                  "col": { "type": "integer", "minimum": 0 },
+                  "x": { "type": "number", "minimum": 0 },
+                  "y": { "type": "number", "minimum": 0 },
+                  "w": { "type": "number", "minimum": 0.5 },
+                  "h": { "type": "number", "minimum": 0.5 },
+                  "label": { "type": "string" },
+                  "defaultKeycode": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "silhouette", "buttons"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "mouse" },
+            "silhouette": { "type": "string", "enum": ["symmetrical", "ergonomic"] },
+            "buttons": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "defaultAction", "x", "y"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "integer", "minimum": 1 },
+                  "label": { "type": "string" },
+                  "defaultAction": { "type": "string" },
+                  "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "y": { "type": "number", "minimum": 0, "maximum": 100 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": "1.0",
+  "id": "logitech-g-pro-x-superlight-2",
+  "brand": "Logitech",
+  "model": "G Pro X Superlight 2",
+  "category": "mouse",
+  "protocol": "hidpp20",
+  "usb": {
+    "vendorId": "0x046D",
+    "productIds": ["0xC54D", "0xC09B"],
+    "usagePage": "0xFF00",
+    "usage": "0x01"
+  },
+  "capabilities": {
+    "onboardMemory": { "supported": true, "profileSlots": 5 },
+    "battery": { "supported": true, "rechargeable": true },
+    "dpi": {
+      "min": 100,
+      "max": 32000,
+      "step": 50,
+      "maxStages": 5,
+      "defaultStages": [400, 800, 1600, 3200]
+    },
+    "pollingRate": {
+      "supportedHz": [125, 250, 500, 1000, 2000, 4000, 8000],
+      "defaultHz": 1000
+    },
+    "lighting": {
+      "supported": false,
+      "perKey": false,
+      "zones": [],
+      "effects": []
+    }
+  },
+  "layout": {
+    "type": "mouse",
+    "silhouette": "symmetrical",
+    "buttons": [
+      { "id": 1, "label": "LMB", "defaultAction": "Left Click", "x": 36, "y": 24 },
+      { "id": 2, "label": "RMB", "defaultAction": "Right Click", "x": 64, "y": 24 },
+      { "id": 3, "label": "MMB", "defaultAction": "Middle Click", "x": 50, "y": 25 },
+      { "id": 4, "label": "Side Front", "defaultAction": "Forward", "x": 24, "y": 46 },
+      { "id": 5, "label": "Side Back", "defaultAction": "Back", "x": 24, "y": 58 }
+    ]
+  },
+  "notes": "Uses Logitech HID++ 2.0 via Lightspeed receiver (0xC54D) or wired USB-C (0xC09B). Supports Extended Adjustable Report Rate (0x8061) up to 8000 Hz."
+}

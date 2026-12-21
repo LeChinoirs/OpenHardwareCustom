@@ -1,0 +1,32 @@
+name: Release Desktop Installers
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release-windows:
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - run: npm ci
+      - run: npm run validate:devices
+      - run: npm test
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "OpenHardwareCustom v__VERSION__"
+          releaseBody: "Universal open-source configurator for keyboards, mice, and microphones. Download the Windows installer (.msi or .exe) below."
+          releaseDraft: true
+          prerelease: false

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openhardwarecustom.org/schemas/profile.schema.json",
+  "title": "OpenHardwareCustom User Profile",
+  "description": "Portable per-device or cross-device profile supporting optional per-application auto-switching.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "deviceId", "createdAt", "settings"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "deviceId": { "type": "string", "minLength": 1 },
+    "appTriggers": {
+      "type": "array",
+      "description": "Executable filenames (e.g. cs2.exe, obs64.exe) that automatically activate this profile when tray daemon is enabled.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "createdAt": { "type": "string" },
+    "settings": { "type": "object" }
+  }
+}
