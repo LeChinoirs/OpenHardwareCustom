@@ -27,6 +27,6 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "OpenHardwareCustom v__VERSION__"
-          releaseBody: "Universal open-source configurator for keyboards, mice, and microphones. Download the Windows installer (.msi or .exe) below."
-          releaseDraft: true
+          releaseBody: "Universal open-source configurator for keyboards, mice, and microphones (QMK/VIA, Logitech HID++ 2.0, Windows WASAPI, Demo Mode). Download the Windows installer (.msi or .exe) below."
+          releaseDraft: false
           prerelease: false
