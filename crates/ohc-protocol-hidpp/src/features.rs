@@ -27,8 +27,8 @@ pub struct DpiListSpec {
 
 pub fn parse_dpi_list(payload: &[u8]) -> Option<DpiListSpec> {
     let mut values = Vec::new();
-    for chunk in payload.chunks_exact(2) {
-        let val = u16::from_be_bytes([chunk[0], chunk[1]]);
+    for &[hi, lo] in payload.as_chunks::<2>().0 {
+        let val = u16::from_be_bytes([hi, lo]);
         if val == 0 {
             break;
         }

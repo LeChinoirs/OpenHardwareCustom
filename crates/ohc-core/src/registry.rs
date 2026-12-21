@@ -109,8 +109,8 @@ impl HardwareManager {
             match drv.enumerate(&self.manifests) {
                 Ok(devices) => {
                     for dev in devices {
-                        if let (Some(v), Some(p)) = (dev.vendor_id, dev.product_id) {
-                            if !dev.is_virtual {
+                        if !dev.is_virtual {
+                            if let (Some(v), Some(p)) = (dev.vendor_id, dev.product_id) {
                                 claimed_vid_pids.insert((v, p));
                             }
                         }

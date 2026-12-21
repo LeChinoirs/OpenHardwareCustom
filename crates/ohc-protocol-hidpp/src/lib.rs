@@ -288,10 +288,12 @@ impl ProtocolDriver for HidppDriver {
                 state.onboard_dirty = true;
             }
             DeviceCommand::SetMouseButton { id, action } => {
-                if let Some(buttons) = state.mouse_buttons.as_mut() {
-                    if let Some(btn) = buttons.iter_mut().find(|b| b.id == id) {
-                        btn.action = action;
-                    }
+                if let Some(btn) = state
+                    .mouse_buttons
+                    .as_mut()
+                    .and_then(|buttons| buttons.iter_mut().find(|b| b.id == id))
+                {
+                    btn.action = action;
                 }
                 state.onboard_dirty = true;
             }

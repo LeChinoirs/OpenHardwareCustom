@@ -274,10 +274,12 @@ impl ProtocolDriver for VirtualDriver {
                 );
             }
             DeviceCommand::SetMouseButton { id, action } => {
-                if let Some(btns) = state.mouse_buttons.as_mut() {
-                    if let Some(b) = btns.iter_mut().find(|b| b.id == id) {
-                        b.action = action.clone();
-                    }
+                if let Some(b) = state
+                    .mouse_buttons
+                    .as_mut()
+                    .and_then(|btns| btns.iter_mut().find(|b| b.id == id))
+                {
+                    b.action = action.clone();
                 }
                 state.onboard_dirty = true;
                 self.push_log(

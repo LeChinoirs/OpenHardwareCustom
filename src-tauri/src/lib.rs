@@ -183,7 +183,8 @@ pub fn run() {
             // - When Tray Daemon is OFF (default), closing the window exits completely (0% RAM).
             // - When Tray Daemon is ON, closing hides to the system tray for auto-profile switching.
             if let WindowEvent::CloseRequested { api, .. } = event {
-                if daemon_for_close.load(Ordering::SeqCst) {
+                let keep_in_tray = daemon_for_close.load(Ordering::SeqCst);
+                if keep_in_tray {
                     api.prevent_close();
                     let _ = window.hide();
                 }

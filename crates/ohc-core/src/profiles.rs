@@ -29,12 +29,15 @@ impl ProfileStore {
         for entry in fs::read_dir(&self.root_dir).map_err(|e| SdkError::Storage(e.to_string()))? {
             let entry = entry.map_err(|e| SdkError::Storage(e.to_string()))?;
             let path = entry.path();
-            if path.extension().and_then(|e| e.to_str()) == Some("json") {
-                if let Ok(raw) = fs::read_to_string(&path) {
-                    if let Ok(profile) = serde_json::from_str::<Profile>(&raw) {
-                        profiles.push(profile);
-                    }
-                }
+            if path.extension().and_then(|e| e.to_str()) != Some("json") {
+                continue;
+            }
+            if let Ok(profile) = fs::read_to_string(&path)
+                .ok()
+                .and_then(|raw| serde_json::from_str::<Profile>(&raw).ok())
+                .ok_or(())
+            {
+                profiles.push(profile);
             }
         }
         profiles.sort_by(|a, b| a.name.cmp(&b.name));
